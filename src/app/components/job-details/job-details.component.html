@@ -1,0 +1,13 @@
+<div class="container">
+  <h1>Job Postings</h1>
+  @for (job of jobs; track job.id) {
+  <div class="card">
+    <h3>{{ job.title }}</h3>
+    <div class="details">{{ job.by }} | {{ job.postedAt | date: 'medium' }}</div>
+  </div>
+  }
+  <button (click)="clickHandler()">Load More Jobs</button>
+</div>
+<p style="text-align:center; font-size:0.9em; margin-top:2rem;">
+  Completed by <strong>Claudio Campos</strong> —
+  <a href="https://claudiocampos.com" target="_blank">claudiocampos.com</a>
