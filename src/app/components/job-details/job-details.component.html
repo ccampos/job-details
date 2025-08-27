@@ -2,7 +2,11 @@
   <h1>Job Postings</h1>
   @for (job of jobs; track job.id) {
   <div class="card">
+    @if (job.url) {
+    <h3><a [href]=job.url>{{ job.title }}</a></h3>
+    } @else {
     <h3>{{ job.title }}</h3>
+    }
     <div class="details">{{ job.by }} | {{ job.postedAt | date: 'medium' }}</div>
   </div>
   }
